@@ -1,0 +1,40 @@
+/* ===== navbar.css ===== */
+/* ===== navbar.css ===== */
+.navbar-custom {
+    background-color: #1e293b; /* warna gelap seperti di gambar */
+    color: white;
+    padding: 15px 20px;
+    position: fixed;      /* ✅ bikin navbar tetap di atas */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1050;        /* ✅ pastikan di atas sidebar */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+
+.toggle-btn {
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+.navbar-profile {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 10px;
+}
+
+.navbar-profile img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+.navbar-profile span {
+    font-weight: 500;
+}
+
