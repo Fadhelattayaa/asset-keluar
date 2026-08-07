@@ -71,4 +71,11 @@ class RoleController extends Controller
         $role->delete();
         return redirect()->route('roles.index')->with('success', 'Role berhasil dihapus.');
     }
+
+    public function show(Role $role)
+{
+    $role->load('permissions');
+    return view('roles.show', compact('role'));
+}
+
 }

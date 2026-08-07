@@ -2,68 +2,104 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\Asset;
-use App\Models\AssetKeluar;
-use App\Models\User;
+use App\Models\AsetElektronik;
+use App\Models\AsetKendaraan;
+use App\Models\AsetPerabotKantor;
+use App\Models\MutasiAset;
+use App\Models\PemeliharaanAset;
 use App\Models\Peminjam;
-
-// 👉 Tambahkan ini
+use App\Models\PeminjamanAset;
+use App\Models\PenempatanAset;
+use App\Models\PenghapusanAset;
 use Spatie\Activitylog\Models\Activity;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        if ($user->hasRole('Superadmin')) {
+        /*
+        |--------------------------------------------------------------------------
+        | DASHBOARD USER
+        |--------------------------------------------------------------------------
+        */
+        if ($user->roles->contains('name', 'Peminjam')) {
+
             $data = [
-                'title' => 'Dashboard Superadmin',
-                'total_asset' => Asset::count(),
-                'total_asset_keluar' => AssetKeluar::count(),
-                'total_user' => User::count(),
-                'total_peminjam' => Peminjam::count(),
+                'title' => 'Dashboard Peminjam',
+
+                'total_pengajuan' => PeminjamanAset::where('user_id', $user->id)->count(),
+
+                'menunggu' => PeminjamanAset::where('user_id', $user->id)
+                    ->where('status', 'Menunggu')
+                    ->count(),
+
+                'disetujui' => PeminjamanAset::where('user_id', $user->id)
+                    ->where('status', 'Disetujui')
+                    ->count(),
+
+                'ditolak' => PeminjamanAset::where('user_id', $user->id)
+                    ->where('status', 'Ditolak')
+                    ->count(),
+
+                'selesai' => PeminjamanAset::where('user_id', $user->id)
+                    ->where('status', 'Selesai')
+                    ->count(),
+
+                'riwayatPeminjaman' => PeminjamanAset::where('user_id', $user->id)
+                    ->latest()
+                    ->get(),
             ];
-        } elseif ($user->hasRole('Admin')) {
-            $data = [
-                'title' => 'Dashboard Admin',
-                'total_asset' => Asset::count(),
-                'total_asset_keluar' => AssetKeluar::count(),
-                'total_peminjam' => Peminjam::count(),
-            ];
-        } elseif ($user->hasRole('Petugas lapangan')) {
-            $data = [
-                'title' => 'Dashboard Petugas lapangan',
-                'total_asset_keluar' => AssetKeluar::count(),
-                'total_asset_aktif' => AssetKeluar::whereNull('tanggal_berakhir')->count(),
-            ];
-        } elseif ($user->hasRole('Kepala Dinas')) {
-            $data = [
-                'title' => 'Dashboard Kepala Dinas',
-                'total_asset' => Asset::count(),
-                'total_asset_keluar' => AssetKeluar::count(),
-            ];
-        } else {
-            $data = [
-                'title' => 'Dashboard',
-                'total_asset' => Asset::count(),
-                'total_asset_keluar' => AssetKeluar::count(),
-                'total_peminjam' => Peminjam::count(),
-            ];
+
+            return view('dashboard_peminjam', $data);
         }
 
-        // 👉 Tambahkan log activity ringkasan 5 data terbaru
+        /*
+        |--------------------------------------------------------------------------
+        | DATA DASHBOARD (ADMIN /  KEPALA DINAS)
+        |--------------------------------------------------------------------------
+        */
+        $data = [
+            'title' => 'Dashboard',
+
+            'total_aset_kendaraan'      => AsetKendaraan::count(),
+            'total_aset_elektronik'     => AsetElektronik::count(),
+            'total_aset_perabot_kantor' => AsetPerabotKantor::count(),
+            'total_peminjam'            => Peminjam::count(),
+            'total_peminjaman_aset'     => PeminjamanAset::count(),
+            'total_penempatan_aset'     => PenempatanAset::count(),
+            'total_mutasi_aset'         => MutasiAset::count(),
+            'total_pemeliharaan_aset'   => PemeliharaanAset::count(),
+            'total_penghapusan_aset'    => PenghapusanAset::count(),
+        ];
+
+        /*
+        |--------------------------------------------------------------------------
+        | DASHBOARD KEPALA DINAS
+        |--------------------------------------------------------------------------
+        */
+        if ($user->roles->contains('name', 'Kepala Dinas')) {
+            $data['title'] = 'Dashboard Kepala Dinas';
+
+            return view('dashboard_kepala_dinas', $data);
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | DASHBOARD ADMIN
+        |--------------------------------------------------------------------------
+        */
         try {
             $logs = Activity::latest()->take(5)->get();
         } catch (\Exception $e) {
-            $logs = collect(); // kalau table belum ada, tidak error
+            $logs = collect();
         }
 
         $data['logs'] = $logs;
 
         return view('dashboard', $data);
     }
-}
+
+    }

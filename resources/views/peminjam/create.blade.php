@@ -28,19 +28,6 @@
                     @enderror
                 </div>
 
-                {{-- Jenis Peminjam --}}
-                <div class="mb-3">
-                    <label class="form-label">Jenis Peminjam<span class="text-danger">*</span></label>
-                    <select name="jenis_peminjam" class="form-select" required>
-                        <option value="">-- Pilih Jenis Peminjam /Penerima --</option>
-                        <option value="Instansi" {{ old('jenis_peminjam') == 'Instansi' ? 'selected' : '' }}>Instansi</option>
-                        <option value="Perorangan" {{ old('jenis_peminjam') == 'Perorangan' ? 'selected' : '' }}>Perorangan</option>
-                    </select>
-                    @error('jenis_peminjam')
-                        <small class="text-danger">{{ $message }}</small>
-                    @enderror
-                </div>
-
                 {{-- Instansi --}}
                 <div class="mb-3">
                     <label class="form-label">Instansi</label>

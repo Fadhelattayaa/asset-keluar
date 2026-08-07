@@ -8,16 +8,15 @@
     <h3>Daftar Role</h3>
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        {{-- Tombol tambah --}}
+        
         @can('tambah-role')
         <a href="{{ route('roles.create') }}" class="btn btn-primary">
             <i class="fa fa-plus me-2"></i> Tambah Role
         </a>
         @endcan
-
-        {{-- Form pencarian --}}
+        
         <form action="{{ route('roles.index') }}" method="GET" class="d-flex">
-            <input type="text" name="search" value="{{ request('search') }}" 
+            <input type="text" name="search" value="{{ request('search') }}"
                    class="form-control me-2" placeholder="Cari role...">
             <button type="submit" class="btn btn-success me-2">Cari</button>
             <a href="{{ route('roles.index') }}" class="btn btn-secondary">Reset</a>
@@ -29,40 +28,54 @@
             <table class="table table-bordered align-middle">
                 <thead class="table-dark">
                     <tr>
-                        <th style="width: 60px;">No</th>
-                        <th>Nama Role</th>
-                        <th>Permission</th>
-                        <th class="text-center" style="width: 230px;">Aksi</th>
+                        <th style="width:60px;">No</th>
+                        <th style="width:180px;">Nama Role</th>
+                        <th>Ringkasan Permission</th>
+                        <th class="text-center" style="width:260px;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($roles as $index => $role)
+                    @forelse ($roles as $role)
+                        @php
+                            $grouped = $role->permissions->groupBy(function ($p) {
+                                return explode('-', $p->name)[1] ?? 'lainnya';
+                            });
+                        @endphp
                         <tr>
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $role->name }}</td>
+
+                            {{-- RINGKASAN PERMISSION --}}
                             <td>
-                                @forelse ($role->permissions as $permission)
-                                    <span class="badge bg-secondary">{{ $permission->name }}</span>
-                                @empty
-                                    <em>Tidak ada permission</em>
-                                @endforelse
+                                {{ $grouped->count() }} Modul • {{ $role->permissions->count() }} Permission
                             </td>
+
+                            {{-- AKSI --}}
                             <td class="text-center">
                                 <div class="d-flex justify-content-center gap-2">
 
-                                    {{-- Edit --}}
+                                    @can('lihat-role')
+                                    <a href="{{ route('roles.show', $role->id) }}"
+                                       class="btn btn-info btn-sm">
+                                        Detail
+                                    </a>
+                                    @endcan
+
                                     @can('edit-role')
-                                    <a href="{{ route('roles.edit', $role->id) }}" class="btn btn-warning btn-sm">
+                                    <a href="{{ route('roles.edit', $role->id) }}"
+                                       class="btn btn-warning btn-sm">
                                         Edit
                                     </a>
                                     @endcan
 
-                                    {{-- Hapus --}}
                                     @can('hapus-role')
-                                    <form action="{{ route('roles.destroy', $role->id) }}" method="POST" class="form-hapus d-inline">
+                                    <form action="{{ route('roles.destroy', $role->id) }}"
+                                          method="POST"
+                                          class="form-hapus d-inline">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="button" class="btn btn-danger btn-sm btn-hapus">
+                                        <button type="button"
+                                                class="btn btn-danger btn-sm btn-hapus">
                                             Hapus
                                         </button>
                                     </form>

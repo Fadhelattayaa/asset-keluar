@@ -16,12 +16,12 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         $admin = User::create([
-            'username' => 'Superadmin',
+            'username' => 'Admin',
             'password' => Hash::make('123456'),
-            'nama_depan' => 'Super',
-            'nama_belakang' => 'admin',
+            'nama_depan' => 'Admin',
+            'nama_belakang' => 'Admin',
         ]);
 
-        $admin->assignRole('Superadmin');
+        $admin->assignRole('Admin');
     }
 }

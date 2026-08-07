@@ -5,20 +5,20 @@
 @section('content')
 
 <div class="container mt-4">
-    <h3>Data Peminjam / Penerima</h3>
+    <h3>Data Peminjam</h3>
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         {{-- Tombol tambah --}}
         @can('tambah-peminjam')
         <a href="{{ route('peminjam.create') }}" class="btn btn-primary">
-            <i class="fa fa-plus me-2"></i> Tambah Peminjam / Penerima
+            <i class="fa fa-plus me-2"></i> Tambah Peminjam
         </a>
         @endcan
 
         {{-- Form pencarian --}}
         <form action="{{ route('peminjam.index') }}" method="GET" class="d-flex">
             <input type="text" name="search" value="{{ request('search') }}" 
-                   class="form-control me-2" placeholder="Cari nama peminjam / Penerima...">
+                   class="form-control me-2" placeholder="Cari nama peminjam...">
             <button type="submit" class="btn btn-success me-2">Cari</button>
             <a href="{{ route('peminjam.index') }}" class="btn btn-secondary">Reset</a>
         </form>
@@ -32,7 +32,6 @@
                         <th style="width: 60px;">No</th>
                         <th>Nama</th>
                         <th>Kontak</th>
-                        <th>Jenis Peminjam / Penerima</th>
                         <th>Instansi</th>
                         <th>Alamat</th>
                         <th class="text-center" style="width: 230px;">Aksi</th>
@@ -44,8 +43,7 @@
                             <td>{{ $peminjams->firstItem() + $loop->index }}</td>
                             <td>{{ $peminjam->nama }}</td>
                             <td>{{ $peminjam->kontak }}</td>
-                            <td>{{ $peminjam->jenis_peminjam }}</td> 
-                            <td>{{ $peminjam->instansi ?? 'Tidak ada instansi' }}</td>
+                            <td class="text-center">{{ $peminjam->instansi ?? 'Tidak ada instansi' }}</td>
                             <td>{{ $peminjam->alamat }}</td>
                             <td class="text-center">
                                 <div class="d-flex justify-content-center gap-2">
@@ -78,7 +76,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="text-center">Belum ada data peminjam</td>
+                            <td colspan="6" class="text-center">Belum ada data peminjam</td>
                         </tr>
                     @endforelse
                 </tbody>

@@ -9,6 +9,9 @@ class Peminjam extends Model
 {
     use HasFactory;
 
+    protected $table = 'peminjam';
+
+
     protected $fillable = [
         'nama',
         'kontak',

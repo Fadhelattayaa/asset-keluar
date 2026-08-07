@@ -17,11 +17,10 @@ class PeminjamController extends Controller
         $peminjams = Peminjam::when($search, function ($query, $search) {
                 $query->where('nama', 'like', "%{$search}%")
                       ->orWhere('kontak', 'like', "%{$search}%")
-                      ->orWhere('jenis_peminjam', 'like', "%{$search}%")
                       ->orWhere('instansi', 'like', "%{$search}%")
                       ->orWhere('alamat', 'like', "%{$search}%");
             })
-            ->oldest()
+            ->orderBy('id', 'asc')
             ->paginate(10);
 
         return view('peminjam.index', compact('peminjams'));
@@ -41,13 +40,11 @@ class PeminjamController extends Controller
         'kontak' => 'required|string|max:255',
         'instansi' => 'nullable|string|max:255',
         'alamat' => 'required|string',
-        'jenis_peminjam' => 'required|in:Instansi,Perorangan',
     ], 
     [
         'nama.required' => 'Nama wajib diisi.',
         'kontak.required' => 'Kontak wajib diisi.',
         'alamat.required' => 'Alamat wajib diisi.',
-        'jenis_peminjam.required' => 'Jenis peminjam wajib diisi.',
     ]
 );
 
@@ -71,7 +68,6 @@ class PeminjamController extends Controller
             'kontak' => 'required|string|max:255',
             'instansi' => 'nullable|string|max:255',
             'alamat' => 'required|string',
-            'jenis_peminjam' => 'required|in:Instansi,Perorangan',
         ]);
 
         $peminjam->update($request->all());
@@ -87,7 +83,7 @@ class PeminjamController extends Controller
     }
 
     // ✅ TAMPILKAN DETAIL
-    public function show($id)
+    public function show(int $id)
     {
         $peminjam = Peminjam::findOrFail($id);
         return view('peminjam.show', compact('peminjam'));

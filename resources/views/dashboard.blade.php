@@ -1,171 +1,108 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard')
+@section('title', 'Dashboard Admin')
 
 @section('content')
-<div class="container mt-4">
+<div class="container mt-1">
     <h3 class="fw-bold text-dark mb-4">{{ $title ?? 'Dashboard' }}</h3>
 
-    {{-- SUPERADMIN --}}
-    @role('Superadmin')
+    {{-- DASHBOARD UMUM --}}
     <div class="row g-4">
+
+        <!-- Total Aset Kendaraan -->
         <div class="col-md-3">
             <div class="card dashboard-card bg-gradient-primary">
                 <div class="card-body text-center text-white">
-                    <i class="bi bi-box dashboard-icon"></i>
-                    <h5>Total Asset</h5>
-                    <p class="dashboard-value">{{ $total_asset ?? 0 }}</p>
+                    <h5>Total Aset Kendaraan</h5>
+                    <p class="dashboard-value">{{ $total_aset_kendaraan ?? 0 }}</p>
                 </div>
             </div>
         </div>
+
+        <!-- Total Aset Elektronik -->
         <div class="col-md-3">
             <div class="card dashboard-card bg-gradient-success">
                 <div class="card-body text-center text-white">
-                    <i class="bi bi-box-arrow-up-right dashboard-icon"></i>
-                    <h5>Total Asset Keluar</h5>
-                    <p class="dashboard-value">{{ $total_asset_keluar ?? 0 }}</p>
+                    <h5>Total Aset Elektronik</h5>
+                    <p class="dashboard-value">{{ $total_aset_elektronik ?? 0 }}</p>
                 </div>
             </div>
         </div>
+
+        <!-- Total Aset Perabot Kantor -->
         <div class="col-md-3">
             <div class="card dashboard-card bg-gradient-warning">
                 <div class="card-body text-center text-white">
-                    <i class="bi bi-people dashboard-icon"></i>
-                    <h5>Total User</h5>
-                    <p class="dashboard-value">{{ $total_user ?? 0 }}</p>
+                    <h5>Total Aset Perabot Kantor</h5>
+                    <p class="dashboard-value">{{ $total_aset_perabot_kantor ?? 0 }}</p>
                 </div>
             </div>
         </div>
+
+        <!-- Total Peminjam -->
         <div class="col-md-3">
             <div class="card dashboard-card bg-gradient-danger">
                 <div class="card-body text-center text-white">
-                    <i class="bi bi-person-vcard dashboard-icon"></i>
                     <h5>Total Peminjam</h5>
                     <p class="dashboard-value">{{ $total_peminjam ?? 0 }}</p>
                 </div>
             </div>
         </div>
+
+        <!-- Total Peminjaman Aset -->
+        <div class="col-md-3">
+            <div class="card dashboard-card" style="background:linear-gradient(135deg,#0dcaf0,#0d6efd);">
+                <div class="card-body text-center text-white">
+                    <h5>Total Peminjaman Aset</h5>
+                    <p class="dashboard-value">{{ $total_peminjaman_aset ?? 0 }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Penempatan Aset -->
+        <div class="col-md-3">
+            <div class="card dashboard-card" style="background:linear-gradient(135deg,#6c757d,#343a40);">
+                <div class="card-body text-center text-white">
+                    <h5>Total Penempatan Aset</h5>
+                    <p class="dashboard-value">{{ $total_penempatan_aset ?? 0 }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Mutasi Aset -->
+        <div class="col-md-3">
+            <div class="card dashboard-card" style="background:linear-gradient(135deg,#6610f2,#4c0eb9);">
+                <div class="card-body text-center text-white">
+                    <h5>Total Mutasi Aset</h5>
+                    <p class="dashboard-value">{{ $total_mutasi_aset ?? 0 }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Pemeliharaan Aset -->
+        <div class="col-md-3">
+            <div class="card dashboard-card" style="background:linear-gradient(135deg,#20c997,#198754);">
+                <div class="card-body text-center text-white">
+                    <h5>Total Pemeliharaan Aset</h5>
+                    <p class="dashboard-value">{{ $total_pemeliharaan_aset ?? 0 }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Penghapusan Aset -->
+        <div class="col-md-3">
+            <div class="card dashboard-card" style="background:linear-gradient(135deg,#dc3545,#b02a37);">
+                <div class="card-body text-center text-white">
+                    <h5>Total Penghapusan Aset</h5>
+                    <p class="dashboard-value">{{ $total_penghapusan_aset ?? 0 }}</p>
+                </div>
+            </div>
+        </div>
+
     </div>
-    @endrole
-
-    {{-- ADMIN --}}
-    @role('Admin')
-    <div class="row g-4">
-        <div class="col-md-4">
-            <div class="card dashboard-card bg-gradient-primary text-white">
-                <div class="card-body text-center">
-                    <i class="bi bi-box dashboard-icon"></i>
-                    <h5>Total Asset</h5>
-                    <p class="dashboard-value">{{ $total_asset ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card dashboard-card bg-gradient-success text-white">
-                <div class="card-body text-center">
-                    <i class="bi bi-box-arrow-up-right dashboard-icon"></i>
-                    <h5>Total Asset Keluar</h5>
-                    <p class="dashboard-value">{{ $total_asset_keluar ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card dashboard-card bg-gradient-warning text-dark">
-                <div class="card-body text-center">
-                    <i class="bi bi-person-vcard dashboard-icon"></i>
-                    <h5>Total Peminjam</h5>
-                    <p class="dashboard-value">{{ $total_peminjam ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-    </div>
-    @endrole
-
-    {{-- PETUGAS LAPANGAN --}}
-    @role('Petugas lapangan')
-    <div class="row g-4">
-        <div class="col-md-6">
-            <div class="card dashboard-card bg-gradient-success text-white">
-                <div class="card-body text-center">
-                    <i class="bi bi-arrow-left-right dashboard-icon"></i>
-                    <h5>Total Asset Keluar</h5>
-                    <p class="dashboard-value">{{ $total_asset_keluar ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="card dashboard-card bg-gradient-warning text-dark">
-                <div class="card-body text-center">
-                    <i class="bi bi-hourglass-split dashboard-icon"></i>
-                    <h5>Asset Keluar Aktif</h5>
-                    <p class="dashboard-value">{{ $total_asset_aktif ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-    </div>
-    @endrole
-
-    {{-- KEPALA DINAS --}}
-    @role('Kepala Dinas')
-    <div class="row g-4">
-        <div class="col-md-6">
-            <div class="card dashboard-card bg-gradient-primary text-white">
-                <div class="card-body text-center">
-                    <i class="bi bi-box dashboard-icon"></i>
-                    <h5>Total Asset</h5>
-                    <p class="dashboard-value">{{ $total_asset ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card dashboard-card bg-gradient-success text-white">
-                <div class="card-body text-center">
-                    <i class="bi bi-box-arrow-up-right dashboard-icon"></i>
-                    <h5>Total Asset Keluar</h5>
-                    <p class="dashboard-value">{{ $total_asset_keluar ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-    </div>
-    @endrole
-
-    {{-- DEFAULT --}}
-    @unlessrole('Superadmin|Admin|Petugas lapangan|Kepala Dinas')
-    <div class="row g-4">
-        <div class="col-md-4">
-            <div class="card dashboard-card bg-gradient-primary text-white">
-                <div class="card-body text-center">
-                    <i class="bi bi-box dashboard-icon"></i>
-                    <h5>Total Asset</h5>
-                    <p class="dashboard-value">{{ $total_asset ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card dashboard-card bg-gradient-success text-white">
-                <div class="card-body text-center">
-                    <i class="bi bi-box-arrow-up-right dashboard-icon"></i>
-                    <h5>Total Asset Keluar</h5>
-                    <p class="dashboard-value">{{ $total_asset_keluar ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card dashboard-card bg-gradient-warning text-dark">
-                <div class="card-body text-center">
-                    <i class="bi bi-person-vcard dashboard-icon"></i>
-                    <h5>Total Peminjam</h5>
-                    <p class="dashboard-value">{{ $total_peminjam ?? 0 }}</p>
-                </div>
-            </div>
-        </div>
-    </div>
-    @endunlessrole
-
 
     {{-- LOG ACTIVITY - SUPERADMIN & ADMIN --}}
-    @role('Superadmin|Admin')
+    @role('Admin')
     <div class="mt-5">
         <h4 class="fw-bold mb-3">Log Aktivitas Sistem</h4>
 
@@ -185,70 +122,66 @@
                         @foreach($logs as $log)
                         <tr>
                             <td>{{ $log->created_at->timezone('Asia/Makassar')->format('d-m-Y H:i') }}</td>
-                            <td>
-                                @if($log->causer)
-                                    {{ $log->causer->name }}
-                                    <small class="text-muted">
-                                        ({{ $log->causer->getRoleNames()->implode(', ') }})
-                                    </small>
-                                @else
-                                    -
-                                @endif
-                            </td>
+                            <td>{{ $log->causer->username ?? '-' }}</td>
+
                             @php
                                 $props = $log->properties instanceof \Illuminate\Support\Collection
                                     ? $log->properties
                                     : collect($log->properties ?? []);
                             @endphp
+
                             <td>
                                 {{ $log->description }}
 
-                                {{-- Detail tambahan dari properties --}}
                                 @if($props->isNotEmpty())
                                     <br>
                                     <small class="text-muted">
-                                        {{-- dari Asset --}}
+
                                         @if($props->get('nama_barang'))
                                             Nama barang: {{ $props->get('nama_barang') }};
                                         @endif
+
                                         @if($props->get('register'))
                                             Register: {{ $props->get('register') }};
                                         @endif
+
                                         @if($props->get('merk'))
                                             Merk: {{ $props->get('merk') }};
                                         @endif
 
-                                        {{-- dari Asset Keluar pakai struktur baru --}}
                                         @php
-                                            $keterangan   = $props->get('keterangan');
-                                            $labelPihak   = $props->get('label_pihak');
-                                            $pihak        = $props->get('pihak');
-                                            $titik        = $props->get('titik_koordinat');
+                                            $keterangan = $props->get('keterangan');
+                                            $labelPihak = $props->get('label_pihak');
+                                            $pihak = $props->get('pihak');
+                                            $titik = $props->get('titik_koordinat');
                                         @endphp
 
                                         @if($pihak)
-                                            {{-- label_pihak sudah di-set di controller: Penempatan / Penerima / Peminjam --}}
                                             {{ $labelPihak ?? 'Pihak' }}: {{ $pihak }};
                                         @elseif($props->get('peminjam'))
-                                            {{-- fallback log lama --}}
                                             Peminjam: {{ $props->get('peminjam') }};
                                         @endif
 
                                         @if($keterangan)
                                             Keterangan: {{ $keterangan }};
                                         @endif
+
                                         @if($props->get('tanggal_mulai'))
                                             Mulai: {{ $props->get('tanggal_mulai') }};
                                         @endif
+
                                         @if($props->get('tanggal_akhir'))
                                             Berakhir: {{ $props->get('tanggal_akhir') }};
                                         @endif
+
                                         @if($titik && !$pihak && ($keterangan !== 'penempatan'))
                                             Titik: {{ $titik }};
                                         @endif
+
                                     </small>
                                 @endif
                             </td>
+
                             <td>{{ class_basename($log->subject_type) }}</td>
                             <td>{{ $log->subject_id }}</td>
                         </tr>

@@ -12,7 +12,9 @@
 
 <body>
     <div class="login-box">
+        <img src="{{ asset('logo.png') }}" width="80" class="mb-3 d-block mx-auto">
         <h3 class="text-center login-title mb-4">LOGIN</h3>
+        <h3 class="text-center login-title mb-4">SISTEM INFORMASI MANAJEMEN ASET</h3>
 
         <form action="{{ url('/login') }}" method="POST">
             @csrf

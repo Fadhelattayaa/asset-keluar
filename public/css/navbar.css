@@ -1,14 +1,13 @@
 /* ===== navbar.css ===== */
-/* ===== navbar.css ===== */
 .navbar-custom {
-    background-color: #1e293b; /* warna gelap seperti di gambar */
+    background-color: #1e293b; 
     color: white;
     padding: 15px 20px;
-    position: fixed;      /* ✅ bikin navbar tetap di atas */
+    position: fixed;      
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 1050;        /* ✅ pastikan di atas sidebar */
+    z-index: 1050;       
     box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
 

@@ -2,10 +2,9 @@
 
 namespace App\Providers;
 
+use Carbon\Carbon;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
-
-
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,8 +19,11 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot()
+    public function boot(): void
     {
-    Paginator::useBootstrap();
+        Paginator::useBootstrap();
+
+        // Mengatur locale Carbon ke Bahasa Indonesia
+        Carbon::setLocale('id');
     }
 }

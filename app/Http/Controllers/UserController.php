@@ -60,6 +60,7 @@ class UserController extends Controller
             'nama_belakang.required' => 'Nama belakang wajib diisi.',
             'role.required'          => 'Role wajib diisi.',
             'password.required'      => 'Password wajib diisi.',
+            'password.min'           => 'Password minimal 6 karakter.',
             'password.regex'         => 'Password harus ada huruf besar, huruf kecil, angka, dan simbol.',
         ]);
 
@@ -79,7 +80,7 @@ class UserController extends Controller
     // ============================================
     // FORM EDIT DATA
     // ============================================
-    public function edit($id)
+    public function edit(int $id)
     {
         $user  = User::findOrFail($id);
         $roles = Role::all();
@@ -91,7 +92,7 @@ class UserController extends Controller
     // ============================================
     // UPDATE DATA
     // ============================================
-    public function update(Request $request, $id)
+    public function update(Request $request,int $id)
     {
         $user = User::findOrFail($id);
 
@@ -141,7 +142,7 @@ class UserController extends Controller
     // ============================================
     // HAPUS DATA
     // ============================================
-    public function destroy($id)
+    public function destroy(int $id)
     {
         $user = User::findOrFail($id);
         $user->delete();
@@ -153,7 +154,7 @@ class UserController extends Controller
     // ============================================
     // DETAIL USER
     // ============================================
-    public function show($id)
+    public function show(int $id)
     {
         $user = User::findOrFail($id);
         return view('user.show', compact('user'));

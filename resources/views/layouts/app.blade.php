@@ -15,9 +15,10 @@
     {{-- Bootstrap Icons --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     
+
     {{-- Custom CSS --}}
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}"> {{-- ✅ Tambahan agar dashboard.css aktif --}}
+    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}"> 
 </head>
 
 <body>
@@ -31,40 +32,190 @@
             <i class="fa fa-home"></i><span>Dashboard</span>
         </a>
 
-        {{-- DATA ASSET --}}
-        @can('lihat-asset')
-        <a href="{{ route('asset.index') }}" class="{{ request()->is('asset*') ? 'active' : '' }}">
-            <i class="fa-solid fa-cube"></i><span>Data Asset</span>
-        </a>
-        @endcan
 
-        {{-- DATA ASSET KELUAR --}}
-        @can('lihat-asset_keluar')
-        <a href="{{ route('asset_keluar.index') }}" class="{{ request()->is('asset_keluar*') ? 'active' : '' }}">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i><span>Data Asset Keluar</span>
-        </a>
-        @endcan
-
-        {{-- BARANG --}}
-        @can('lihat-barang')
-        <a href="{{ route('barang.index') }}" class="{{ request()->is('barang*') ? 'active' : '' }}">
-            <i class="fa fa-box"></i><span>Barang</span>
-        </a>
-        @endcan
-
-        {{-- ASAL PEROLEHAN --}}
+         {{-- ASAL PEROLEHAN --}}
         @can('lihat-asal_perolehan')
         <a href="{{ route('asal_perolehan.index') }}" class="{{ request()->is('asal_perolehan*') ? 'active' : '' }}">
             <i class="fa fa-university"></i><span>Asal Perolehan</span>
         </a>
         @endcan
 
+        @canany([
+           'lihat-aset_kendaraan',
+           'lihat-aset_elektronik',
+           'lihat-aset_perabot_kantor'
+       ])
+       <li class="nav-item">
+       
+           <a class="nav-link d-flex align-items-center"
+              data-bs-toggle="collapse"
+              href="#menuDataAset"
+              aria-expanded="{{
+                   request()->routeIs('aset_kendaraan.*') ||
+                   request()->routeIs('aset_elektronik.*') ||
+                   request()->routeIs('aset_perabot_kantor.*')
+                   ? 'true' : 'false'
+              }}">
+       
+               <i class="fa-solid fa-cube me-2"></i>
+               <span>Data Aset</span>
+               <i class="fa-solid fa-chevron-down ms-auto small"></i>
+           </a>
+       
+           <div id="menuDataAset"
+                class="collapse {{
+                   request()->routeIs('aset_kendaraan.*') ||
+                   request()->routeIs('aset_elektronik.*') ||
+                   request()->routeIs('aset_perabot_kantor.*')
+                   ? 'show' : ''
+                }}">
+       
+               <ul class="nav flex-column ms-3">
+               
+                   {{-- ASET KENDARAAN --}}
+                   @can('lihat-aset_kendaraan')
+                   <li class="nav-item">
+                       <a class="nav-link {{ request()->routeIs('aset_kendaraan.*') ? 'active' : '' }}"
+                          href="{{ route('aset_kendaraan.index') }}">
+                           <i class="fa fa-car"></i>
+                           <span>Aset Kendaraan</span>
+                       </a>
+                   </li>
+                   @endcan
+               
+                   {{-- ASET ELEKTRONIK --}}
+                   @can('lihat-aset_elektronik')
+                   <li class="nav-item">
+                       <a class="nav-link {{ request()->routeIs('aset_elektronik.*') ? 'active' : '' }}"
+                          href="{{ route('aset_elektronik.index') }}">
+                           <i class="fa fa-plug"></i>
+                           <span>Aset Elektronik</span>
+                       </a>
+                   </li>
+                   @endcan
+               
+                   {{-- ASET PERABOT KANTOR --}}
+                   @can('lihat-aset_perabot_kantor')
+                   <li class="nav-item">
+                       <a class="nav-link {{ request()->routeIs('aset_perabot_kantor.*') ? 'active' : '' }}"
+                          href="{{ route('aset_perabot_kantor.index') }}">
+                           <i class="fa fa-chair"></i>
+                           <span>Aset Perabot Kantor</span>
+                       </a>
+                   </li>
+                   @endcan
+               
+               </ul>
+           </div>
+       
+       </li>
+       @endcanany
+       
         {{-- PEMINJAM --}}
-        @can('lihat-peminjam')
+       @can('lihat-peminjam')
         <a href="{{ route('peminjam.index') }}" class="{{ request()->is('peminjam*') ? 'active' : '' }}">
-            <i class="fa fa-user-check"></i><span>Peminjam / Penerima</span>
+            <i class="fa fa-user-check"></i><span>Peminjam</span>
         </a>
         @endcan
+
+        @canany([
+            'lihat-peminjaman_aset',
+            'lihat-penempatan_aset',
+            'lihat-mutasi_aset',
+            'lihat-pemeliharaan_aset',
+            'lihat-penghapusan_aset'
+        ])
+        <li class="nav-item">
+        
+            <a class="nav-link d-flex align-items-center"
+               data-bs-toggle="collapse"
+               href="#menuTransaksiAset"
+               aria-expanded="{{ 
+               request()->routeIs('peminjaman_aset.*') ||
+               request()->routeIs('penempatan_aset.*') ||
+               request()->routeIs('mutasi_aset.*') || 
+               request()->routeIs('pemeliharaan_aset.*') ||
+               request()->routeIs('penghapusan_aset.*') 
+               ? 'true' : 'false' 
+               }}">
+
+                <i class="fa-solid fa-right-left me-2"></i>
+                <span>Transaksi Aset</span>
+                <i class="fa-solid fa-chevron-down ms-auto small"></i>
+            </a>
+        
+            <div id="menuTransaksiAset"
+                 class="collapse {{ 
+                 request()->routeIs('peminjaman_aset.*') ||
+                 request()->routeIs('penempatan_aset.*') || 
+                 request()->routeIs('mutasi_aset.*') || 
+                 request()->routeIs('pemeliharaan_aset.*') ||
+                 request()->routeIs('penghapusan_aset.*') 
+                 ? 'show' : '' 
+                 }}">
+
+                <ul class="nav flex-column ms-3">
+                
+                    {{-- PEMINJAMAN ASET --}}
+                    @can('lihat-peminjaman_aset')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('peminjaman_aset.*') ? 'active' : '' }}"
+                           href="{{ route('peminjaman_aset.index') }}">
+                            <i class="fa fa-handshake"></i>
+                            <span>Peminjaman Aset</span>
+                        </a>
+                    </li>
+                    @endcan
+                
+                    {{-- PENEMPATAN ASET --}}
+                    @can('lihat-penempatan_aset')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('penempatan_aset.*') ? 'active' : '' }}"
+                           href="{{ route('penempatan_aset.index') }}">
+                            <i class="fa fa-map-marker"></i>
+                            <span>Penempatan Aset</span>
+                        </a>
+                    </li>
+                    @endcan
+                
+                    {{-- MUTASI ASET --}}
+                    @can('lihat-mutasi_aset')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('mutasi_aset.*') ? 'active' : '' }}"
+                           href="{{ route('mutasi_aset.index') }}">
+                            <i class="fa fa-exchange-alt"></i>
+                            <span>Mutasi Aset</span>
+                        </a>
+                    </li>
+                    @endcan
+                
+                    {{-- PEMELIHARAAN ASET --}}
+                    @can('lihat-pemeliharaan_aset')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('pemeliharaan_aset.*') ? 'active' : '' }}"
+                           href="{{ route('pemeliharaan_aset.index') }}">
+                            <i class="fa fa-tools"></i>
+                            <span>Pemeliharaan Aset</span>
+                        </a>
+                    </li>
+                    @endcan
+                
+                    {{-- PENGHAPUSAN ASET --}}
+                    @can('lihat-penghapusan_aset')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('penghapusan_aset.*') ? 'active' : '' }}"
+                           href="{{ route('penghapusan_aset.index') }}">
+                            <i class="fa fa-trash"></i>
+                            <span>Penghapusan Aset</span>
+                        </a>
+                    </li>
+                    @endcan
+                
+                </ul>
+            </div>
+        
+        </li>
+        @endcanany
 
         {{-- USER --}}
         @can('lihat-user')
@@ -79,6 +230,163 @@
             <i class="fa fa-key"></i><span>Role</span>
         </a>
         @endcan
+
+        {{-- ================= LAPORAN ================= --}}
+        @canany([
+            'lihat-laporan-peminjam',
+            'lihat-laporan-aset_elektronik',
+            'lihat-laporan-aset_perabot_kantor',
+            'lihat-laporan-peminjaman_aset',
+            'lihat-laporan-penempatan_aset',
+            'lihat-laporan-mutasi_aset',
+            'lihat-laporan-pemeliharaan_aset',
+            'lihat-laporan-penghapusan_aset'
+        ])
+        <li class="nav-item">
+                
+            <a class="nav-link d-flex align-items-center"
+               data-bs-toggle="collapse"
+               href="#menuLaporan"
+               aria-expanded="{{
+                    request()->routeIs('laporan-peminjam.*') ||
+                    request()->routeIs('laporan-aset_kendaraan.*') ||
+                    request()->routeIs('laporan-aset_elektronik.*') ||
+                    request()->routeIs('laporan-aset_perabot_kantor.*') ||
+                    request()->routeIs('laporan-peminjaman_aset.*') ||   
+                    request()->routeIs('laporan-penempatan_aset.*') ||  
+                    request()->routeIs('laporan-mutasi_aset.*') || 
+                    request()->routeIs('laporan-pemeliharaan_aset.*') || 
+                    request()->routeIs('laporan-penghapusan_aset.*')  
+                    ? 'true' : 'false'
+               }}">
+        
+                <i class="fa-solid fa-file-lines me-2"></i>
+                <span>Laporan</span>
+                <i class="fa-solid fa-chevron-down ms-auto small"></i>
+            </a>
+        
+            <div id="menuLaporan"
+                 class="collapse {{
+                    request()->routeIs('laporan-peminjam.*') ||
+                    request()->routeIs('laporan-aset_kendaraan.*') ||
+                    request()->routeIs('laporan-aset_elektronik.*') ||
+                    request()->routeIs('laporan-aset_perabot_kantor.*') ||
+                    request()->routeIs('laporan-peminjaman_aset.*') ||
+                    request()->routeIs('laporan-penempatan_aset.*') ||
+                    request()->routeIs('laporan-mutasi_aset.*') ||
+                    request()->routeIs('laporan-pemeliharaan_aset.*') ||
+                    request()->routeIs('laporan-penghapusan_aset.*') 
+                    ? 'show' : ''
+                 }}">
+        
+                <ul class="nav flex-column ms-3">
+                
+
+                    {{-- LAPORAN ASET KENDARAAN --}}
+                    @can('lihat-laporan-aset_kendaraan')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('laporan-aset_kendaraan.*') ? 'active' : '' }}"
+                           href="{{ route('laporan-aset_kendaraan.index') }}">
+                            <i class="fa fa-car"></i>
+                            <span>Laporan Aset Kendaraan</span>
+                        </a>
+                    </li>
+                    @endcan
+                
+                    {{-- LAPORAN ASET ELEKTRONIK --}}
+                    @can('lihat-laporan-aset_elektronik')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('laporan-aset_elektronik.*') ? 'active' : '' }}"
+                           href="{{ route('laporan-aset_elektronik.index') }}">
+                            <i class="fa fa-plug"></i>
+                            <span>Laporan Aset Elektronik</span>
+                        </a>
+                    </li>
+                    @endcan
+                
+                    {{-- LAPORAN ASET PERABOT KANTOR --}}
+                    @can('lihat-laporan-aset_perabot_kantor')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('laporan-aset_perabot_kantor.*') ? 'active' : '' }}"
+                           href="{{ route('laporan-aset_perabot_kantor.index') }}">
+                            <i class="fa fa-chair"></i>
+                            <span>Laporan Aset Perabot Kantor</span>
+                        </a>
+                    </li>
+                    @endcan
+
+                    {{-- LAPORAN  PEMINJAM --}}
+                    @can('lihat-laporan-peminjam')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('laporan-peminjam.*') ? 'active' : '' }}"
+                           href="{{ route('laporan-peminjam.index') }}">
+                            <i class="fa fa-user-check"></i>
+                            <span>Laporan Peminjam</span>
+                        </a>
+                    </li>
+                    @endcan
+
+                    {{-- LAPORAN PEMINJAMAN ASET --}}
+                    @can('lihat-laporan-peminjaman_aset')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('laporan-peminjaman_aset.*') ? 'active' : '' }}"
+                           href="{{ route('laporan-peminjaman_aset.index') }}">
+                            <i class="fa fa-handshake"></i>
+                            <span>Laporan Peminjaman Aset</span>
+                        </a>
+                    </li>
+                    @endcan
+                    
+                    {{-- LAPORAN PENEMPATAN ASET --}}
+                    @can('lihat-laporan-penempatan_aset')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('laporan-penempatan_aset.*') ? 'active' : '' }}"
+                           href="{{ route('laporan-penempatan_aset.index') }}">
+                            <i class="fa fa-map-marker"></i>
+                            <span>Laporan Penempatan Aset</span>
+                        </a>
+                    </li>
+                    @endcan
+
+                    {{-- LAPORAN MUTASI ASET --}}
+                    @can('lihat-laporan-mutasi_aset')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('laporan-mutasi_aset.*') ? 'active' : '' }}"
+                           href="{{ route('laporan-mutasi_aset.index') }}">
+                            <i class="fa fa-exchange-alt"></i>
+                            <span>Laporan Mutasi Aset</span>
+                        </a>
+                    </li>
+                    @endcan
+
+                    {{-- LAPORAN PEMELIHARAAN ASET --}}
+                    @can('lihat-laporan-pemeliharaan_aset')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('laporan-pemeliharaan_aset.*') ? 'active' : '' }}"
+                           href="{{ route('laporan-pemeliharaan_aset.index') }}">
+                            <i class="fa fa-tools"></i>
+                            <span>Laporan Pemeliharaan Aset</span>
+                        </a>
+                    </li>
+                    @endcan
+
+                    {{-- LAPORAN PENGHAPUSAN ASET --}}
+                    @can('lihat-laporan-penghapusan_aset')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('laporan-penghapusan_aset.*') ? 'active' : '' }}"
+                           href="{{ route('laporan-penghapusan_aset.index') }}">
+                            <i class="fa fa-trash"></i>
+                            <span>Laporan Penghapusan Aset</span>
+                        </a>
+                    </li>
+                    @endcan
+
+                </ul>
+            </div>
+        
+        </li>
+        @endcanany
+
     </div>
 
     {{-- MAIN CONTENT --}}
@@ -89,7 +397,7 @@
                 <span class="toggle-btn me-3" id="toggleSidebar">
                     <i class="fa fa-bars"></i>
                 </span>
-                <h5 class="mb-0">Manajemen Asset</h5>
+                <h5 class="mb-0">Manajemen Aset</h5>
             </div>
 
             {{-- Tombol Profil --}}
@@ -97,7 +405,7 @@
                 <img src="{{ asset('logoo.jpg') }}" alt="User" class="rounded-circle"
                      style="width:35px; height:35px; object-fit:cover;">
                 <span class="text-white ms-2">
-                    {{ Auth::user()->getRoleNames()->first() ?? 'Tamu' }}
+                    {{ Auth::user()->username ?? 'Tamu' }}
                 </span>
             </div>
         </nav>

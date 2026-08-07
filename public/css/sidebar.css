@@ -3,77 +3,144 @@
     position: fixed;
     top: 0;
     left: 0;
-    height: 100vh;
-    width: 240px;
+
+    
+    margin-top: 50px;
+    height: calc(100vh - 50px);
+
+    width: 210px;
     background-color: #1e293b;
     color: #fff;
-    padding-top: 20px;
+    padding-top: 12px;
     transition: width 0.3s ease;
     z-index: 1000;
-    overflow: hidden; /* biar logo/teks tidak keluar saat mengecil */
-    margin-top: 50px;
+
+    
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
 }
 
-/* Saat sidebar ditutup */
+/* ===== COLLAPSED ===== */
 .sidebar.collapsed {
-    width: 70px;
+    width: 64px;
 }
 
-/* Logo */
+/* ================= LOGO ================= */
 .sidebar-logo {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
     transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .sidebar-logo .logo {
-    width: 150px;
+    width: 120px;
     transition: all 0.3s ease;
 }
 
-/* Sembunyikan logo saat sidebar ditutup */
 .sidebar.collapsed .sidebar-logo {
     opacity: 0;
     visibility: hidden;
 }
 
-/* Link menu */
-.sidebar a {
+/* ================= MENU UTAMA ================= */
+.sidebar a,
+.sidebar .nav-link {
     display: flex;
     align-items: center;
-    color: #fff;
-    padding: 12px 20px;
-    margin: 4px 8px;
-    border-radius: 8px;
-    transition: padding 0.3s ease;
-    white-space: nowrap;
+    color: #e5e7eb;
+    padding: 8px 14px;
+    margin: 2px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.3;
+
+    font-size: 13px;
+    font-weight: 400;
+    transition: background-color 0.2s ease;
 }
 
 .sidebar a:hover,
-.sidebar a.active {
-    background-color: #0f172a; /* sedikit lebih gelap biar ada efek hover */
+.sidebar .nav-link.active {
+    background-color: #0f172a;
+    color: #fff;
 }
 
-/* Ikon menu */
+/* ================= ICON ================= */
 .sidebar i {
-    margin-right: 10px;
-    width: 20px;
+    margin-right: 8px;
+    width: 18px;
     text-align: center;
-    font-size: 1.1rem;
-    transition: margin 0.3s ease;
+    font-size: 13px;
+    flex-shrink: 0;
 }
 
-/* Saat collapsed: hilangkan teks, atur ikon ke tengah */
+/* ================= TEXT ================= */
+.sidebar a span {
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+/* ================= SUBMENU ================= */
+.sidebar .collapse {
+    margin-top: 4px;
+}
+
+.sidebar .collapse .nav-link {
+    padding: 6px 14px;
+    margin-left: 6px;
+    font-size: 12.5px;
+
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.3;
+}
+
+.sidebar .collapse .nav-link:hover {
+    background-color: #020617;
+}
+
+/* ================= MODE COLLAPSED ================= */
+
+/* SEMBUNYIKAN SUBMENU */
+.sidebar.collapsed .collapse,
+.sidebar.collapsed .nav-item ul {
+    display: none !important;
+}
+
+/* SEMBUNYIKAN TEKS */
 .sidebar.collapsed a span {
     display: none;
 }
 
+/* SEMBUNYIKAN PANAH */
+.sidebar.collapsed .fa-chevron-down {
+    display: none;
+}
+
+/* TENGAHKAN ICON */
+.sidebar.collapsed a,
+.sidebar.collapsed .nav-link {
+    justify-content: center;
+}
+
 .sidebar.collapsed i {
-    margin: 0 auto; /* ikon di tengah */
+    margin: 0 auto;
 }
 
-/* Tambahan halus untuk animasi teks */
-.sidebar a span {
-    transition: opacity 0.2s ease;
+/* ================= SCROLLBAR (BIAR BAGUS) ================= */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
 }
 
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: #475569;
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}

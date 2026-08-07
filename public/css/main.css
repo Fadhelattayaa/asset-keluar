@@ -22,3 +22,6 @@ a {
     border-radius: 8px;
     overflow: hidden;
 }
+.nowrap {
+    white-space: nowrap;
+}

@@ -22,15 +22,6 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Jenis Peminjam / Penerima</label>
-                    <select name="jenis_peminjam" id="jenis_peminjam" class="form-select" required>
-                        <option value="">-- Pilih Jenis Peminjam / Penerima --</option>
-                        <option value="Instansi" {{ old('jenis_peminjam', $peminjam->jenis_peminjam) == 'Instansi' ? 'selected' : '' }}>Instansi</option>
-                        <option value="Perorangan" {{ old('jenis_peminjam', $peminjam->jenis_peminjam) == 'Perorangan' ? 'selected' : '' }}>Perorangan</option>
-                    </select>
-                </div>
-
-                <div class="mb-3">
                     <label class="form-label">Instansi</label>
                     <input type="text" name="instansi" class="form-control" value="{{ old('instansi', $peminjam->instansi) }}">
                 </div>
